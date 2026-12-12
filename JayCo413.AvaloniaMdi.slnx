@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JayCo413.AvaloniaMdi/JayCo413.AvaloniaMdi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JayCo413.AvaloniaMdi.Tests/JayCo413.AvaloniaMdi.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/JayCo413.AvaloniaMdi.Sample/JayCo413.AvaloniaMdi.Sample.csproj" />
+  </Folder>
+  <Folder Name="/Guidelines/">
+    <File Path="AGENTS.md" />
+  </Folder>
+  <Folder Name="/Project Specific Guidelines/">
+    <File Path="Project Specific Guidelines/AVALONIAMDI_PACKAGE_GUIDELINES.md" />
+  </Folder>
+  <Folder Name="/User Documentation/">
+    <File Path="User Documentation/USER_DOCUMENTATION.md" />
+  </Folder>
+  <Folder Name="/Pipelines/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path="tools/Test-Portability.ps1" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

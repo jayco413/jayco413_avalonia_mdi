@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Portability check (no machine-specific paths or hosts)
+        shell: pwsh
+        run: ./tools/Test-Portability.ps1
+      - name: Restore
+        run: dotnet restore JayCo413.AvaloniaMdi.slnx
+      - name: Build
+        run: dotnet build JayCo413.AvaloniaMdi.slnx -c Release --no-restore
+      - name: Test
+        run: dotnet test JayCo413.AvaloniaMdi.slnx -c Release --no-build
+      - name: Pack
+        run: dotnet pack src/JayCo413.AvaloniaMdi/JayCo413.AvaloniaMdi.csproj -c Release --no-build -o artifacts
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: nupkgs
+          path: artifacts/*

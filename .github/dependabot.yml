@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # xunit v3 4.x requires Microsoft.Testing.Platform and the new `dotnet test` mode; move together with
+      # Avalonia.Headless.XUnit deliberately rather than through Dependabot.
+      - dependency-name: xunit.v3
+        update-types: [version-update:semver-major]
+      - dependency-name: xunit.runner.visualstudio
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
