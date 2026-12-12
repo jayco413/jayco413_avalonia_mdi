@@ -44,8 +44,8 @@ Publishing to nuget.org was held for an owner decision; the owner later approved
 - [x] [Model: anthropic/claude-opus-5-5] CI (build, test, pack) and release (tag -> pack -> guarded nuget.org push -> GitHub Release) workflows.
 - [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; promote to master (later post-merge independent review fixed in the release-hardening, public AGENTS.md, portability-pattern and Trusted Publishing PRs).
 - [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal details; full history, PR and issue exports archived privately; old GitHub repository deleted and recreated under the same name).
-- [ ] [Model: anthropic/claude-opus-5-5] Flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
-- [ ] [Model: anthropic/claude-opus-5-5] Tag `v1.0.0` on `master` after inspecting the packed `.nupkg`/`.snupkg`; the release workflow publishes to nuget.org through Trusted Publishing (public repository only, no stored API key).
+- [x] [Model: anthropic/claude-opus-5-5] CI green on the new repository (independent review of #1 and #3, release #4, sync-back #5); gitleaks, author and portability checks on every commit; flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
+- [x] [Model: anthropic/claude-opus-5-5] Tag `v1.0.0` on `master` after inspecting the packed `.nupkg`/`.snupkg`; release run 49036696582 pushed the package and symbols to nuget.org through Trusted Publishing (no stored API key) and created the GitHub Release.
 
 ## Code paths and validation
 
