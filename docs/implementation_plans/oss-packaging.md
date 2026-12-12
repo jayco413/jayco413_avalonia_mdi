@@ -6,8 +6,8 @@ Make `jayco413/jayco413_avalonia_mdi` a properly packaged, public, MIT-licensed 
 nuget.org-ready package (December 2026 repo reorganization; notes kept in the maintainer's
 reorganization folder): history secret scan, trademark review, OSS community files,
 NuGet metadata (readme, icon, SourceLink, symbols, XML docs), CI, a tag-triggered release workflow that pushes to
-nuget.org when a `NUGET_API_KEY` secret exists, promotion to `master`, and the visibility flip.
-Publishing to nuget.org itself is left to the owner (no feed decision or API key yet).
+nuget.org through Trusted Publishing (public repository only), promotion to `master`, and the visibility flip.
+Publishing to nuget.org was held for an owner decision; the owner later approved it (Trusted Publishing from the release workflow, see the checklist).
 
 ## Branch and workspace
 
@@ -43,9 +43,8 @@ Publishing to nuget.org itself is left to the owner (no feed decision or API key
 - [x] [Model: anthropic/claude-opus-5-5] NuGet metadata: fix repository URLs, icon, SourceLink, symbols, readme, tags; pack and inspect.
 - [x] [Model: anthropic/claude-opus-5-5] CI (build, test, pack) and release (tag -> pack -> guarded nuget.org push -> GitHub Release) workflows.
 - [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; promote to master (later post-merge independent review fixed in the release-hardening, public AGENTS.md, portability-pattern and Trusted Publishing PRs).
-- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal VM host names; full history, PR and issue exports archived privately; old GitHub repository deleted and recreated under the same name).
+- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal details; full history, PR and issue exports archived privately; old GitHub repository deleted and recreated under the same name).
 - [ ] [Model: anthropic/claude-opus-5-5] Flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
-
 - [ ] [Model: anthropic/claude-opus-5-5] Tag `v1.0.0` on `master` after inspecting the packed `.nupkg`/`.snupkg`; the release workflow publishes to nuget.org through Trusted Publishing (public repository only, no stored API key).
 
 ## Code paths and validation
