@@ -6,7 +6,7 @@ Make `jayco413/jayco413_avalonia_mdi` a properly packaged, public, MIT-licensed 
 nuget.org-ready package (December 2026 repo reorganization; notes kept in the maintainer's
 reorganization folder): history secret scan, trademark review, OSS community files,
 NuGet metadata (readme, icon, SourceLink, symbols, XML docs), CI, a tag-triggered release workflow that pushes to
-nuget.org when a `NUGET_API_KEY` secret exists, promotion to `master`, and the visibility flip.
+nuget.org through Trusted Publishing (public repository only), promotion to `master`, and the visibility flip.
 Publishing to nuget.org was held for an owner decision; the owner later approved it (Trusted Publishing from the release workflow, see the checklist).
 
 ## Branch and workspace
