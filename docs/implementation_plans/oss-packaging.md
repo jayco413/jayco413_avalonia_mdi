@@ -42,8 +42,11 @@ Publishing to nuget.org itself is left to the owner (no feed decision or API key
 - [x] [Model: anthropic/claude-opus-5-5] Community files: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, .editorconfig, issue/PR templates, Dependabot.
 - [x] [Model: anthropic/claude-opus-5-5] NuGet metadata: fix repository URLs, icon, SourceLink, symbols, readme, tags; pack and inspect.
 - [x] [Model: anthropic/claude-opus-5-5] CI (build, test, pack) and release (tag -> pack -> guarded nuget.org push -> GitHub Release) workflows.
-- [ ] [Model: anthropic/claude-opus-5-5] PR to develop, independent review, merge; promote to master.
+- [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; promote to master (later post-merge independent review fixed in the release-hardening, public AGENTS.md, portability-pattern and Trusted Publishing PRs).
+- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal VM host names; full history, PR and issue exports archived privately; old GitHub repository deleted and recreated under the same name).
 - [ ] [Model: anthropic/claude-opus-5-5] Flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
+
+- [ ] [Model: anthropic/claude-opus-5-5] Tag `v1.0.0` on `master` after inspecting the packed `.nupkg`/`.snupkg`; the release workflow publishes to nuget.org through Trusted Publishing (public repository only, no stored API key).
 
 ## Code paths and validation
 
