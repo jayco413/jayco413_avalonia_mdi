@@ -64,5 +64,3 @@
 
 # Shell scripts run on Linux and in Git Bash: always LF.
 *.sh text eol=lf
-# Sourced by bash: always LF.
-tools/vm-gui-test/vm.env* text eol=lf

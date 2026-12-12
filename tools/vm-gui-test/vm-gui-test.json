@@ -1,0 +1,67 @@
+{
+  "name": "avalonia-mdi-sample",
+  "vms": ["windows", "ubuntu"],
+  "build": {
+    "windows": "dotnet publish samples/JayCo413.AvaloniaMdi.Sample -c Release -r win-x64 --self-contained -o {out}/sample",
+    "linux": "dotnet publish samples/JayCo413.AvaloniaMdi.Sample -c Release -r linux-x64 --self-contained -o {out}/sample"
+  },
+  "artifact": "{out}/sample",
+  "app": {"windows": "{app_dir}\\JayCo413.AvaloniaMdi.Sample.exe", "linux": "{app_dir}/JayCo413.AvaloniaMdi.Sample"},
+  "process": "JayCo413.AvaloniaMdi.Sample",
+  "title": "JayCo413.AvaloniaMdi sample",
+  "state_env": "MDI_SAMPLE_STATE",
+  "error_ignore": ["OpenGL", "org.freedesktop.IBus"],
+  "window": {"x": 0, "y": 0, "width": 1000, "height": 700},
+  "ready": {"name": "three windows open", "expr": "len(s.get('windows', [])) == 3", "timeout": 60},
+  "steps": [
+    {"shot": "01-start"},
+    {"check": "last opened is active", "expr": "w['Document 3']['active']", "equals": true},
+
+    {"click": "left(w['Document 1']['titleBarScreen'], 60)"},
+    {"check": "click activates Document 1", "expr": "w['Document 1']['active']", "equals": true},
+
+    {"let": {"L": "w['Document 1']['left']", "T": "w['Document 1']['top']"}},
+    {"drag": "left(w['Document 1']['titleBarScreen'], 60)", "by": [200, 120]},
+    {"check": "drag moves Document 1 right", "expr": "round(w['Document 1']['left'] - L)", "equals": 200},
+    {"check": "drag moves Document 1 down", "expr": "round(w['Document 1']['top'] - T)", "equals": 120},
+    {"shot": "02-dragged"},
+
+    {"let": {"W": "w['Document 1']['width']", "H": "w['Document 1']['height']"}},
+    {"drag": "corner(w['Document 1']['screen'])", "by": [90, 60]},
+    {"check": "corner drag widens", "expr": "round(w['Document 1']['width'] - W)", "equals": 90},
+    {"check": "corner drag heightens", "expr": "round(w['Document 1']['height'] - H)", "equals": 60},
+    {"shot": "03-resized"},
+
+    {"click": "right(w['Document 1']['titleBarScreen'], 28)"},
+    {"check": "maximize button", "expr": "w['Document 1']['state']", "equals": "Maximized"},
+    {"check": "maximized fills the desktop", "expr": "(round(w['Document 1']['width']), round(w['Document 1']['height'])) == tuple(round(v) for v in s['desktop'])", "equals": true},
+    {"shot": "04-maximized"},
+    {"click": "right(w['Document 1']['titleBarScreen'], 28)"},
+    {"check": "restore button", "expr": "w['Document 1']['state']", "equals": "Normal"},
+    {"check": "restore keeps the size", "expr": "round(w['Document 1']['width'] - W)", "equals": 90},
+
+    {"click": "left(w['Document 1']['titleBarScreen'], 60)"},
+    {"double_click": "left(w['Document 1']['titleBarScreen'], 60)"},
+    {"check": "double-click on the title maximizes", "expr": "w['Document 1']['state']", "equals": "Maximized"},
+    {"double_click": "left(w['Document 1']['titleBarScreen'], 60)"},
+    {"check": "double-click on the title restores", "expr": "w['Document 1']['state']", "equals": "Normal"},
+
+    {"click": "right(w['Document 2']['titleBarScreen'], 44)"},
+    {"check": "minimize button", "expr": "w['Document 2']['state']", "equals": "Minimized"},
+    {"shot": "05-minimized"},
+
+    {"let": {"BEFORE": "[t for t, x in w.items() if x['active']][0]"}},
+    {"key": "ctrl+Tab"},
+    {"check": "ctrl+tab moves activation", "expr": "[t for t, x in w.items() if x['active']] not in ([], [BEFORE])", "equals": true},
+
+    {"click": "right(w['Document 3']['titleBarScreen'], 10)"},
+    {"check": "close button", "expr": "'Document 3' in w", "equals": false},
+    {"check": "two windows left", "expr": "len(s['windows'])", "equals": 2},
+
+    {"key": "ctrl+n"},
+    {"check": "ctrl+n opens an active Document 4", "expr": "'Document 4' in w and w['Document 4']['active']", "equals": true},
+    {"key": "ctrl+F4"},
+    {"check": "ctrl+f4 closes Document 4", "expr": "'Document 4' in w", "equals": false},
+    {"shot": "06-end"}
+  ]
+}

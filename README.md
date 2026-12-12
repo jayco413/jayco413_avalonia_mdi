@@ -70,8 +70,9 @@ dotnet pack .\src\JayCo413.AvaloniaMdi -c Release -o .\nupkgs
 ```
 
 The tests run on Avalonia's headless platform with Skia, so they need no display; they pass on Windows and Linux.
-Optionally, `tools/vm-gui-test` drives the sample on real Windows and Ubuntu desktops (virtual machines you configure)
-with real mouse and keyboard input; see its README.
+Optionally, `tools/vm-gui-test` drives the sample on real Windows and Ubuntu desktops (test VMs) with real mouse and
+keyboard input, through the shared [vm-gui-test](https://github.com/jayco413/jayco413_vm_gui_test) harness; see its
+README.
 
 ## Contributing
 

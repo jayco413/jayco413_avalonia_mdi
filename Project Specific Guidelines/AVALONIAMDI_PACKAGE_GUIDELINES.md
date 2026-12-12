@@ -37,9 +37,9 @@ These rules are specific to the `JayCo413.AvaloniaMdi` repository.
   keyboard interaction through the real templates, automation names and rendered pixels. Every behavior change gets a
   test there.
 - Behavior a user can see (dragging, resizing, caption buttons, keyboard shortcuts) is also checked on real Windows
-  and Ubuntu desktops with the opt-in `tools/vm-gui-test` scripts before a release. VM names, hosts, keys and output
-  paths are configuration (`tools/vm-gui-test/vm.env`, git-ignored, from `vm.env.example`), never committed; the
-  build, headless tests and CI never depend on a VM, and the scripts never request elevation. Record the results in
+  and Ubuntu desktops before a release: `tools/vm-gui-test/vm-gui-test.json`, run by the shared vm-gui-test
+  harness (pinned version, see that folder's README). VM names, hosts, keys and paths are the harness's per-machine
+  settings, never committed; the build, headless tests and CI never depend on a VM, and nothing requests elevation. Record the results in
   the implementation plan; never claim a VM run that did not happen.
 - `global.json` pins the floor of the .NET 10 SDK (10.0.100, latest feature band) so the Ubuntu distribution SDK
   (1xx band) and newer Windows SDKs both build the repository.

@@ -8,9 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The real-desktop VM GUI test scripts are opt-in and fully configured through `tools/vm-gui-test/vm.env`
-  (or environment variables); no machine names, hosts or paths are built in, and the Windows guest helper is
-  included in the repository.
+- The real-desktop VM GUI test now uses the shared vm-gui-test harness: `tools/vm-gui-test` holds only its
+  `vm-gui-test.json` (build, start, steps) and a README; the copied scripts are gone, and no machine names, hosts
+  or paths are built in.
 - Test and CI dependencies: Microsoft.NET.Test.Sdk 18.13.0, actions/checkout v7, actions/setup-dotnet v6,
   actions/upload-artifact v7.
 
