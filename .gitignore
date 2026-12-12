@@ -367,8 +367,7 @@ FodyWeavers.xsd
 nupkgs/
 
 
-# Local VM GUI test configuration (copy of tools/vm-gui-test/vm.env.example)
-tools/vm-gui-test/vm.env
+# Output of the opt-in VM GUI test (tools/vm-gui-test)
 vm-gui-test-output/
 
 # Maintainer-only extra patterns for tools/Test-Portability.ps1
